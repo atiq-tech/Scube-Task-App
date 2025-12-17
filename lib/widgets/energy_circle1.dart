@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:scube_task_app/core/constants/app_colors.dart';
+
+class EnergyCircle1 extends CustomPainter {
+  final Color backgroundColor;
+
+  EnergyCircle1({required this.backgroundColor});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 22;
+    const strokeWidth = 16.0;
+    const totalSweep = 4.4;
+    const blueSweep = 3.5;
+
+    final backgroundPaint = Paint()
+      ..color = backgroundColor
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    
+    final bluePaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [
+          Color(0xff4E91FD),
+          Color(0xff4E91FD),
+        ],
+      ).createShader(
+        Rect.fromCircle(center: center, radius: radius),
+      )
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    const startAngle = 2.5;
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle,
+      totalSweep,
+      false,
+      backgroundPaint,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle,
+      blueSweep,
+      false,
+      bluePaint,
+    );
+
+    final mainTextPainter = TextPainter(
+      text: const TextSpan(
+        text: '8897455',
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w500,
+          color: AppColors.textColor
+        ),
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout();
+    
+    final subTextPainter = TextPainter(
+      text: const TextSpan(
+        text: 'tk',
+        style: TextStyle(
+          fontSize: 14,
+          color: AppColors.textColor,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final mainTextOffset = Offset(
+      center.dx - mainTextPainter.width / 2,
+      center.dy - mainTextPainter.height,
+    );
+
+    final subTextOffset = Offset(
+      center.dx - subTextPainter.width / 2,
+      center.dy + 4,
+    );
+
+    mainTextPainter.paint(canvas, mainTextOffset);
+    subTextPainter.paint(canvas, subTextOffset);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
