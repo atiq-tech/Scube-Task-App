@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:scube_task_app/core/constants/app_colors.dart';
 import 'package:scube_task_app/modules/main_screens/screen_four.dart';
-import 'package:scube_task_app/modules/main_screens/screen_three.dart';
-import 'package:scube_task_app/widgets/custom_appbar.dart';
+import 'package:scube_task_app/modules/main_screens/screen_two_three.dart';
+import 'package:scube_task_app/widgets/common_appbar.dart';
 import 'package:scube_task_app/widgets/energy_circle2.dart';
 
 class ScreenOne extends StatefulWidget {
@@ -16,7 +16,7 @@ class _ScreenOneState extends State<ScreenOne> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const CustomAppBar(
+        appBar: const CommonAppbar(
           title: 'SCM',
           backgroundColor: AppColors.titleColor,
         ),
@@ -63,7 +63,7 @@ class _ScreenOneState extends State<ScreenOne> {
                             height: 130,
                             child: CustomPaint(
                               painter: EnergyCircle2(
-                                backgroundColor: Colors.grey.shade300,
+                                backgroundColor: AppColors.pichartColor,
                                 valueText: '55.00',
                                 unitText: 'kWh/Sqft',
                                 progress: 0.6, 
@@ -132,80 +132,82 @@ class _ScreenOneState extends State<ScreenOne> {
                           ),
                           SizedBox(height: 20),
                           Container(
-                    width: 312,height: 267,
-                    padding: const EdgeInsets.only(left: 4,right: 4,top: 20,bottom: 5),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(
-                          color: const Color.fromARGB(255, 144, 158, 175),
-                          width: 1),
-                      borderRadius:  BorderRadius.circular(8)
-                    ),
-                    child: Column(children: [
-                    Container(
-                    width: 249,height: 39,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                      Text(
-                      'Energy Chart',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: AppColors.textColor,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      '5.53 kw',
-                      style: const TextStyle(
-                        fontSize: 32,
-                        color: AppColors.textColor,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    ],),
-                    ),
-                    SizedBox(height: 15),
-                    buildDataCardRow(
-                      circleLabel: 'Data A',
-                      circleColor: AppColors.circleColor,
-                      dataLabel1: 'Data',
-                      dataValue1: '2798.50 (29.53%)',
-                      dataLabel2: 'Cost',
-                      dataValue2: '35689 ৳',
-                    ),
-                    SizedBox(height: 5),
-                    buildDataCardRow(
-                      circleLabel: 'Data B',
-                      circleColor: Color(0xff7BD7FF),
-                      dataLabel1: 'Data',
-                      dataValue1: '72598.50 (35.39%)',
-                      dataLabel2: 'Cost',
-                      dataValue2: '5259689 ৳',
-                    ),
-                     //===
-                    SizedBox(height: 5),
-                    buildDataCardRow(
-                      circleLabel: 'Data C',
-                      circleColor: Color(0xff9747FF),
-                      dataLabel1: 'Data',
-                      dataValue1: '6598.36 (83.90%)',
-                      dataLabel2: 'Cost',
-                      dataValue2: '5698756 ৳',
-                    ),
-                    //====
-                   SizedBox(height: 5),
-                   buildDataCardRow(
-                      circleLabel: 'Data D',
-                      circleColor:Color(0xffFF9A00),
-                      dataLabel1: 'Data',
-                      dataValue1: '6598.26 (36.59%)',
-                      dataLabel2: 'Cost',
-                      dataValue2: '356987 ৳',
-                    ),
-                     ],
-                    ),
-                    )
+                          width: 312,height: 267,
+                          padding: const EdgeInsets.only(left: 4,right: 4,top: 20,bottom: 5),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                                color: const Color.fromARGB(255, 144, 158, 175),
+                                width: 1),
+                            borderRadius:  BorderRadius.circular(8)
+                          ),
+                          child: Column(children: [
+                          Container(
+                          width: 249,height: 39,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                            Text(
+                            'Energy Chart',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: AppColors.textColor,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            '5.53 kw',
+                            style: const TextStyle(
+                              fontSize: 32,
+                              color: AppColors.textColor,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          ],),
+                          ),
+
+                          SizedBox(height: 15),
+                          buildDataCardRow(
+                            circleLabel: 'Data A',
+                            circleColor: AppColors.circleColor,
+                            dataLabel1: 'Data',
+                            dataValue1: '2798.50 (29.53%)',
+                            dataLabel2: 'Cost',
+                            dataValue2: '35689 ৳',
+                          ),
+
+                          SizedBox(height: 5),
+                          buildDataCardRow(
+                            circleLabel: 'Data B',
+                            circleColor: Color(0xff7BD7FF),
+                            dataLabel1: 'Data',
+                            dataValue1: '72598.50 (35.39%)',
+                            dataLabel2: 'Cost',
+                            dataValue2: '5259689 ৳',
+                          ),
+                          
+                          SizedBox(height: 5),
+                          buildDataCardRow(
+                            circleLabel: 'Data C',
+                            circleColor: Color(0xff9747FF),
+                            dataLabel1: 'Data',
+                            dataValue1: '6598.36 (83.90%)',
+                            dataLabel2: 'Cost',
+                            dataValue2: '5698756 ৳',
+                          ),
+                          
+                        SizedBox(height: 5),
+                        buildDataCardRow(
+                            circleLabel: 'Data D',
+                            circleColor:Color(0xffFF9A00),
+                            dataLabel1: 'Data',
+                            dataValue1: '6598.26 (36.59%)',
+                            dataLabel2: 'Cost',
+                            dataValue2: '356987 ৳',
+                          ),
+                          ],
+                          ),
+                          )
                         ],
                       ),
                     ),
@@ -241,7 +243,7 @@ class _ScreenOneState extends State<ScreenOne> {
                     child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Data View
+                      
                       Row(
                         children: [
                           Radio(
@@ -250,8 +252,8 @@ class _ScreenOneState extends State<ScreenOne> {
                             fillColor:MaterialStateColor.resolveWith((states) => AppColors.containerColor,),
                             value: true,
                             groupValue: true,
-                            onChanged: null, // disabled
-                            activeColor: AppColors.containerColor, // filled color
+                            onChanged: null, 
+                            activeColor: AppColors.containerColor, 
                           ),
                           const SizedBox(width: 5),
                           Text(
@@ -271,8 +273,8 @@ class _ScreenOneState extends State<ScreenOne> {
                             fillColor:MaterialStateColor.resolveWith((states) => AppColors.rowIconColor,),
                             value: true,
                             groupValue: true,
-                            onChanged: null, // disabled
-                            activeColor: AppColors.rowIconColor, // filled color
+                            onChanged: null, 
+                            activeColor: AppColors.rowIconColor, 
                           ),
                           const SizedBox(width: 5),
                           GestureDetector(
@@ -280,7 +282,7 @@ class _ScreenOneState extends State<ScreenOne> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const ScreenThree(),
+                                  builder: (context) => const ScreenTwoThree(),
                                 ),
                               );
                             },

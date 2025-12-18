@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scube_task_app/modules/auth/login_screen.dart';
+
 void main() {
   runApp(const MyApp());
 }

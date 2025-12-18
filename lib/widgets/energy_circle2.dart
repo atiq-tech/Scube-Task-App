@@ -3,9 +3,9 @@ import 'package:scube_task_app/core/constants/app_colors.dart';
 
 class EnergyCircle2 extends CustomPainter {
   final Color backgroundColor;
-  final String valueText;   // 🔹 main value
-  final String unitText;    // 🔹 unit text
-  final double progress;   // 🔹 arc progress (0.0 - 1.0)
+  final String valueText;   
+  final String unitText;    
+  final double progress;   
 
   EnergyCircle2({
     required this.backgroundColor,
@@ -21,8 +21,6 @@ class EnergyCircle2 extends CustomPainter {
 
     const strokeWidth = 16.0;
     const totalSweep = 4.4;
-
-    /// progress অনুযায়ী blue sweep
     final blueSweep = totalSweep * progress.clamp(0.0, 1.0);
 
     final backgroundPaint = Paint()
@@ -45,8 +43,6 @@ class EnergyCircle2 extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     const startAngle = 2.5;
-
-    /// background arc
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       startAngle,
@@ -55,7 +51,6 @@ class EnergyCircle2 extends CustomPainter {
       backgroundPaint,
     );
 
-    /// progress arc
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       startAngle,
@@ -64,7 +59,6 @@ class EnergyCircle2 extends CustomPainter {
       bluePaint,
     );
 
-    /// 🔹 main text
     final mainTextPainter = TextPainter(
       text: TextSpan(
         text: valueText,
@@ -78,7 +72,6 @@ class EnergyCircle2 extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout();
 
-    /// 🔹 unit text
     final subTextPainter = TextPainter(
       text: TextSpan(
         text: unitText,

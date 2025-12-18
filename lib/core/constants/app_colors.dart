@@ -16,4 +16,6 @@ class AppColors {
   static const Color inactiveColor = Color(0xFFDF2222);
   static const Color containerColor = Color(0xFF78C6FF);
   static const Color container1Color = Color(0xFFFB902E);
+  static const Color pichartColor = Color(0xFFE6F4FF);
+  
 }

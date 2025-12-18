@@ -1,30 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:scube_task_app/core/constants/app_colors.dart';
 import 'package:scube_task_app/modules/main_screens/screen_four.dart';
-import 'package:scube_task_app/widgets/custom_appbar.dart';
+import 'package:scube_task_app/widgets/common_appbar.dart';
 import 'package:scube_task_app/widgets/energy_circle1.dart';
 
-class ScreenThree extends StatefulWidget {
-  const ScreenThree({super.key});
+class ScreenTwoThree extends StatefulWidget {
+  const ScreenTwoThree({super.key});
 
   @override
-  State<ScreenThree> createState() => _ScreenThreeState();
+  State<ScreenTwoThree> createState() => _ScreenTwoThreeState();
 }
 
-class _ScreenThreeState extends State<ScreenThree> {
+class _ScreenTwoThreeState extends State<ScreenTwoThree> {
 bool isIconClick= false;
 
 @override
   void initState() {
     isIconClick = true;
-    // TODO: implement initState
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const CustomAppBar(
+        appBar: const CommonAppbar(
           title: 'SCM',
           backgroundColor: AppColors.titleColor,
         ),
@@ -72,13 +71,13 @@ bool isIconClick= false;
                             child: CustomPaint(
                               size: const Size(200, 200),
                               painter: EnergyCircle1(
-                                backgroundColor: const Color.fromARGB(255, 235, 241, 241),
+                                backgroundColor: AppColors.pichartColor,
                               ),
                             ),
                           ),
                           SizedBox(height: 15),
                         
-                          Container(
+                   Container(
                     width: 312,height: 240,
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -185,11 +184,11 @@ bool isIconClick= false;
                                   ),
                                   ],
                                   ),
-                          ),
-                        ):Container(),
+                               ),
+                              ):Container(),
                               ],
                               ),
-                    ),
+                            ),
                             )
                         ],
                       ),
@@ -226,7 +225,6 @@ bool isIconClick= false;
                     child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Data View
                       Row(
                         children: [
                           Radio(
@@ -235,8 +233,8 @@ bool isIconClick= false;
                             fillColor:MaterialStateColor.resolveWith((states) => AppColors.rowIconColor,),
                             value: true,
                             groupValue: true,
-                            onChanged: null, // disabled
-                            activeColor: AppColors.rowIconColor, // filled color
+                            onChanged: null, 
+                            activeColor: AppColors.rowIconColor, 
                           ),
                           const SizedBox(width: 5),
                           GestureDetector(
@@ -266,8 +264,8 @@ bool isIconClick= false;
                             fillColor:MaterialStateColor.resolveWith((states) => AppColors.containerColor,),
                             value: true,
                             groupValue: true,
-                            onChanged: null, // disabled
-                            activeColor: AppColors.containerColor, // filled color
+                            onChanged: null, 
+                            activeColor: AppColors.containerColor, 
                           ),
                           const SizedBox(width: 5),
                           Text(
@@ -280,7 +278,7 @@ bool isIconClick= false;
                         ],
                       ),
                     ],
-                                    ),
+                   ),
                   )
                 ),
               ),

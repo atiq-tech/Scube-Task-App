@@ -12,7 +12,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     this.onBack,
     this.showNotification = true,
-    this.backgroundColor = Colors.white,
+    this.backgroundColor = AppColors.titleColor,
   });
 
   @override

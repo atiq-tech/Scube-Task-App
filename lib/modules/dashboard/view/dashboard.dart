@@ -5,14 +5,14 @@ import 'package:scube_task_app/modules/dashboard/view/dashboard_two.dart';
 import 'package:scube_task_app/modules/main_screens/screen_one.dart';
 import 'package:scube_task_app/widgets/custom_appbar.dart';
 
-class ScmElectricityScreen extends StatefulWidget {
-  const ScmElectricityScreen({super.key});
+class Dashboard extends StatefulWidget {
+  const Dashboard({super.key});
 
   @override
-  State<ScmElectricityScreen> createState() => _ScmElectricityScreenState();
+  State<Dashboard> createState() => _DashboardState();
 }
 
-class _ScmElectricityScreenState extends State<ScmElectricityScreen>
+class _DashboardState extends State<Dashboard>
     with TickerProviderStateMixin {
   late TabController _tabController;
 
@@ -50,7 +50,6 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                 height: MediaQuery.of(context).size.height * 0.7,
                 child: Column(
                   children: [
-                    /// TAB BAR (ATTACHED)
                     ClipRRect(
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(8),
@@ -68,8 +67,8 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                             topRight: Radius.circular(8),
                           ),
                         ),
-                        labelColor: Colors.white,
-                        unselectedLabelColor: Colors.black54,
+                        labelColor: AppColors.titleColor,
+                        unselectedLabelColor: AppColors.hintColor,
                         tabs: const [
                           Tab(height: 42, text: 'Summery'),
                           Tab(height: 42, text: 'SLD'),
@@ -77,20 +76,15 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                         ],
                       ),
                     ),
-
-                    /// FULL WIDTH LINE (NO PADDING)
                     Container(
                       width: double.infinity,
                       height: 1,
                       color: AppColors.bgColor,
                     ),
-
-                    /// TAB VIEW
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,
                         children: [
-                          /// SUMMARY TAB
                           SingleChildScrollView(
                             padding: const EdgeInsets.all(12),
                             child: Column(
@@ -111,7 +105,7 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                                   height: 1,
                                   color: AppColors.dividerolor,
                                 ),
-                                const SizedBox(height: 17),
+                                const SizedBox(height: 25),
 
                                 Center(
                                   child: Stack(
@@ -154,10 +148,7 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                                     ],
                                   ),
                                 ),
-
-
                                 const SizedBox(height: 20),
-
                                  Padding(
                                    padding: const EdgeInsets.symmetric(horizontal: 26),
                                    child: Container(
@@ -169,7 +160,6 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                                     ),
                                     child: Row(
                                       children: [
-                                        // SOURCE (LEFT - START)
                                         Container(
                                           width: 127,
                                           height: 32,
@@ -187,8 +177,7 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                                             ),
                                           ),
                                         ),
-                                   
-                                        // LOAD (RIGHT)
+                                  
                                         Container(
                                           width: 127,
                                           height: 32,
@@ -208,16 +197,15 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                                         ),
                                       ],
                                     ),
-                                                                   ),
+                                   ),
                                  ),
                                  const SizedBox(height: 10),
                                 Container(
                                   width: double.infinity,
-                                  height: 1,
+                                  height: 2,
                                   color: AppColors.dividerolor,
                                 ),
-                                const SizedBox(height: 17),
-
+                                const SizedBox(height: 10),
                                  GestureDetector(
                                   onTap: () {
                                     Navigator.push(
@@ -256,11 +244,7 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                               ],
                             ),
                           ),
-
-                          /// SLD TAB
                           const Center(child: Text('SLD')),
-
-                          /// DATA TAB
                           const Center(child: Text('Data')),
                         ],
                       ),
@@ -269,9 +253,8 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                 ),
               ),
 
-              /// BOTTOM GRID
               Container(
-                margin: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(left: 12,right: 12),
                 child: GridView.builder(
                   itemCount: iconList.length,
                   shrinkWrap: true,
@@ -279,7 +262,7 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
                   gridDelegate:
                       const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    mainAxisSpacing: 4,
+                    mainAxisSpacing: 2,
                     crossAxisSpacing: 18,
                     childAspectRatio: 3.5,
                   ),
@@ -320,11 +303,8 @@ class _ScmElectricityScreenState extends State<ScmElectricityScreen>
       boxShadow: const [
         BoxShadow(color: Colors.black12, blurRadius: 4),
       ],
-      color: title == "Data Type 3"
-          ? null
-          : AppColors.dataCardColor,
-      gradient: title == "Data Type 3"
-          ? const LinearGradient(
+      color: title == "Data Type 3" ? null : AppColors.dataCardColor,
+      gradient: title == "Data Type 3" ? const LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       colors: [
@@ -441,7 +421,7 @@ class _BottomItem extends StatelessWidget {
       child: Card(
         elevation: 1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           side: const BorderSide(color: Colors.grey, width: 1),
         ),
         child: Row(
